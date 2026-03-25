@@ -1,0 +1,23 @@
+export async function getServerSideProps(context) {
+  const { id } = context.params;
+
+  global.counts = global.counts || {};
+  global.counts[id] = (global.counts[id] || 0) + 1;
+
+  return {
+    props: {
+      id,
+      count: global.counts[id],
+    },
+  };
+}
+
+export default function BookPage({ id, count }) {
+  return (
+    <div style={{ fontFamily: "sans-serif", textAlign: "center", marginTop: "50px" }}>
+      <h1>📚 Imprint</h1>
+      <h2>Book ID: {id}</h2>
+      <p>This copy has been opened <strong>{count}</strong> times.</p>
+    </div>
+  );
+}
